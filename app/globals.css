@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Google Fonts ─────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap');
+
+/* ─── Design Tokens ────────────────────────────────────────── */
+:root {
+  --brand-dark:    #1a1a2e;
+  --brand-darker:  #12121f;
+  --brand-accent:  #c9a96e;
+  --brand-light:   #faf7f2;
+  --brand-surface: #242438;
+  --font-inter: 'Inter', system-ui, sans-serif;
+  --font-playfair: 'Playfair Display', Georgia, serif;
+}
+
+/* ─── Base Reset ────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--brand-darker);
+  color: var(--brand-light);
+  font-family: var(--font-inter);
+  antialiased: true;
+  min-height: 100vh;
+}
+
+/* ─── Typography ────────────────────────────────────────────── */
+h1, h2, h3, h4 {
+  font-family: var(--font-playfair);
+}
+
+/* ─── Custom Range Slider ───────────────────────────────────── */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.1);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--brand-accent);
+  cursor: pointer;
+  border: 3px solid rgba(255,255,255,0.2);
+  box-shadow: 0 0 12px rgba(201, 169, 110, 0.5);
+  transition: box-shadow 0.2s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  box-shadow: 0 0 20px rgba(201, 169, 110, 0.8);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--brand-accent);
+  cursor: pointer;
+  border: 3px solid rgba(255,255,255,0.2);
+  box-shadow: 0 0 12px rgba(201, 169, 110, 0.5);
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, var(--brand-accent) 0%, rgba(255,255,255,0.1) 0%);
+  border-radius: 999px;
+  height: 6px;
+}
+
+/* ─── Glassmorphism Utilities ───────────────────────────────── */
+@layer components {
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  }
+
+  .glass-strong {
+    @apply bg-white/10 backdrop-blur-xl border border-white/20;
+  }
+
+  .glass-card {
+    @apply bg-white/[0.04] backdrop-blur-lg border border-white/[0.08] rounded-3xl;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+
+  .gold-text {
+    @apply text-brand-accent;
+  }
+
+  .section-title {
+    @apply text-4xl md:text-5xl font-serif font-bold;
+  }
+
+  .section-subtitle {
+    @apply text-lg opacity-70 max-w-2xl mx-auto leading-relaxed;
+  }
+
+  .btn-gold {
+    @apply px-8 py-4 rounded-full font-semibold text-brand-dark transition-all duration-300;
+    background: linear-gradient(135deg, #c9a96e 0%, #e8c98a 50%, #c9a96e 100%);
+    background-size: 200% auto;
+    box-shadow: 0 0 30px rgba(201,169,110,0.3);
+  }
+
+  .btn-gold:hover {
+    background-position: right center;
+    box-shadow: 0 0 50px rgba(201,169,110,0.5);
+    transform: translateY(-2px);
+  }
+
+  .btn-ghost {
+    @apply px-8 py-4 rounded-full font-semibold bg-white/10 backdrop-blur-md border border-white/30 text-white transition-all duration-300;
+  }
+
+  .btn-ghost:hover {
+    @apply bg-white/20;
+    transform: translateY(-2px);
+  }
+}
+
+/* ─── Scrollbar Hiding ──────────────────────────────────────── */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ─── Gold Shimmer Text ─────────────────────────────────────── */
+.shimmer-text {
+  background: linear-gradient(90deg, #c9a96e 0%, #fde68a 40%, #c9a96e 80%, #fde68a 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ─── Modal Overlay ─────────────────────────────────────────── */
+.modal-overlay {
+  animation: fade-in 0.2s ease;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ─── Checkbox Custom Styling ───────────────────────────────── */
+input[type="checkbox"] {
+  accent-color: var(--brand-accent);
+  width: 18px;
+  height: 18px;
+}
+
+/* ─── Form Inputs ───────────────────────────────────────────── */
+.form-input {
+  @apply w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-brand-accent/60 transition-colors;
+}
+
+/* ─── Section Gradient Dividers ─────────────────────────────── */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(201,169,110,0.3), transparent);
+}
